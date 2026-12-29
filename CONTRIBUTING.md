@@ -2,6 +2,8 @@
 
 Start with the [two receipt histories](README.md#first-run) and the [packet contract](SPEC.md). A useful contribution explains which evidence the caller could still read after an interruption.
 
+See the [code of conduct](https://github.com/Echo-Scorpion/command-recovery-tests/blob/main/CODE_OF_CONDUCT.md) for expectations during review and ways to report misconduct.
+
 ## Run locally
 
 Use CPython 3.13 or 3.14. From the source root, run `python -m venv .venv`. Use `.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in Bash. Then run the following commands.
