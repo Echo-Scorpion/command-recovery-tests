@@ -1,8 +1,8 @@
 # Interrupted-command test kit
 
-**Can I try again after a lost reply?** Interrupt a fictional command, restart the caller and check which evidence makes it safe to retry. Use the Python library or JSON CLI to test receipts, prints, shipping labels, inventory transfers, offline clients and delayed confirmations.
+[![Verify interrupted commands on main](https://github.com/Echo-Scorpion/command-recovery-tests/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/Echo-Scorpion/command-recovery-tests/actions/workflows/verify.yml) · [Apache-2.0](LICENSE)
 
-A receipt commits five units and its result together. The next attempt returns that result. A print with no saved acknowledgement looks identical whether it sent a job or stopped just before sending. In both print histories the caller has to reconcile.
+**Can I try again after a lost reply?** Interrupt a fictional command, restart the caller and check which evidence makes it safe to retry. Use the Python library or JSON CLI to test receipts, prints, shipping labels, inventory transfers, offline clients and delayed confirmations.
 
 The library runs entirely in memory on Python 3.13 or 3.14 with no runtime dependencies. No printers, accounts, external services or database connections are used.
 
@@ -15,13 +15,13 @@ python app.py examples/01-lost-reply
 python app.py examples/02-crash-before-commit
 ```
 
-**Lost reply.** Five units and the completion record committed together. Restart restores the record. The second request returns the saved result.
+**[Lost reply](examples/01-lost-reply/input.json).** Five units and the completion record committed together. Restart restores the record. The second request returns the saved result.
 
 ```json
 {"effects": 1, "next_action": "done", "outcomes": ["reply_lost", "restored", "replayed"], "state": "committed", "units": 5}
 ```
 
-**Crash before commit.** Only the original intent and quantity survived. The explicit retry records the five units for the first time.
+**[Crash before commit](examples/02-crash-before-commit/input.json).** Only the original intent and quantity survived. The explicit retry records the five units for the first time.
 
 ```json
 {"effects": 1, "next_action": "done", "outcomes": ["interrupted", "restored", "recorded"], "state": "committed", "units": 5}
@@ -37,7 +37,16 @@ python app.py --explain examples/06-intent-before-send
 python demo.py
 ```
 
-The two print histories end in `reconcile`. Only the observer knows that case 05 sent one five-unit job and case 06 sent none. The policy receives the same journal in both. Restart never dispatches work.
+### Why both prints stop
+
+| Interruption | What the test observer saw | What the caller can prove | Next action |
+| --- | --- | --- | --- |
+| [05 · After send](examples/05-sent-no-ack/input.json) | [One job, five units](expected/05-sent-no-ack.json) | Intent saved, no acknowledgement | `reconcile` |
+| [06 · Before send](examples/06-intent-before-send/input.json) | [No job, zero units](expected/06-intent-before-send.json) | Intent saved, no acknowledgement | `reconcile` |
+
+The caller sees the same journal in both histories. Automatically retrying could print twice in case 05. Assuming success would lose the job in case 06. Restart never dispatches work.
+
+### Decide from durable evidence
 
 | Interruption | Evidence recovery can use | Safe next action |
 | --- | --- | --- |
@@ -98,7 +107,7 @@ The first command checks readability only. The second runs each CLI case on a fr
 
 **Local results.** All 50 CLI cases matched. The audit caught eight seeded defects and two additional false-evidence cases. The installed wheel checked 397,870 bounded histories without a mismatch. The [verification notes](docs/verification.md) give counts and limits.
 
-**Maintenance cost.** In two [label trials](docs/adoption.md), the helper took 24.7% less time for the first implementation, then 67.0% more for a change and 43.5% more across two follow-up changes. Both trials missed the 25% recurring reduction target. These are single agent observations. Human savings and payback remain unknown.
+**Maintenance cost.** Both [label trials](docs/adoption.md) missed the target of 25% less recurring effort. Each comparison used a single coding agent observation per approach. Human savings and payback remain unknown.
 
 ## Reference material
 
@@ -109,7 +118,8 @@ The first command checks readability only. The second runs each CLI case on a fr
 
 Copyright 2026 Echo-Scorpion. Licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE).
 
-### Original 12 reference cases
+<details>
+<summary>Original 12 reference cases</summary>
 
 | Example | Input files | Expected JSON |
 | --- | --- | --- |
@@ -125,3 +135,5 @@ Copyright 2026 Echo-Scorpion. Licensed under [Apache-2.0](LICENSE). See [NOTICE]
 | [10-restart-twice](examples/10-restart-twice/) | [input.json](examples/10-restart-twice/input.json) | [Answer](expected/10-restart-twice.json) |
 | [11-repeated-success](examples/11-repeated-success/) | [input.json](examples/11-repeated-success/input.json) | [Answer](expected/11-repeated-success.json) |
 | [12-retry-authorized](examples/12-retry-authorized/) | [input.json](examples/12-retry-authorized/input.json) | [Answer](expected/12-retry-authorized.json) |
+
+</details>
