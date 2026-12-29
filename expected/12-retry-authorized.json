@@ -1,0 +1,10 @@
+{
+  "outcomes": [
+    "uncertain",
+    "cleared"
+  ],
+  "state": "pending",
+  "effects": 0,
+  "units": 0,
+  "next_action": "retry_same"
+}

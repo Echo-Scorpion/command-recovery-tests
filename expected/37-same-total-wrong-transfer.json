@@ -1,0 +1,13 @@
+{
+  "outcomes": [
+    "reply_lost",
+    "restored",
+    "interrupted",
+    "restored",
+    "replayed"
+  ],
+  "state": "in_transit",
+  "effects": 1,
+  "units": 5,
+  "next_action": "receive"
+}

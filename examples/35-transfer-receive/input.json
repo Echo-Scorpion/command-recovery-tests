@@ -1,0 +1,46 @@
+{
+  "adapter": "transfer",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      5,
+      "before_ship"
+    ],
+    [
+      "receive",
+      "none"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "attempt",
+      5,
+      "none"
+    ],
+    [
+      "receive",
+      "before_receive"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "receive",
+      "after_receive"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "receive",
+      "none"
+    ],
+    [
+      "attempt",
+      5,
+      "none"
+    ]
+  ]
+}

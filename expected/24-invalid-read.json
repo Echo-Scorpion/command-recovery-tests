@@ -1,0 +1,12 @@
+{
+  "outcomes": [
+    "uncertain",
+    "invalid_record",
+    "blocked",
+    "blocked"
+  ],
+  "state": "unavailable",
+  "effects": 1,
+  "units": 5,
+  "next_action": "restore"
+}

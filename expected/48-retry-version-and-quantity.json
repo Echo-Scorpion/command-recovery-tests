@@ -1,0 +1,16 @@
+{
+  "outcomes": [
+    "uncertain",
+    "cleared",
+    "interrupted",
+    "stale",
+    "conflict",
+    "restored",
+    "reply_lost",
+    "replayed"
+  ],
+  "state": "confirmed",
+  "effects": 1,
+  "units": 2,
+  "next_action": "done"
+}

@@ -1,0 +1,19 @@
+{
+  "adapter": "receipt",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      5,
+      "before_commit"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "attempt",
+      10,
+      "none"
+    ]
+  ]
+}

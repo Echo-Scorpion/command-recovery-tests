@@ -1,0 +1,14 @@
+{
+  "outcomes": [
+    "uncertain",
+    "ignored",
+    "ignored",
+    "ignored",
+    "blocked",
+    "confirmed"
+  ],
+  "state": "confirmed",
+  "effects": 1,
+  "units": 2,
+  "next_action": "done"
+}

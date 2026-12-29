@@ -1,0 +1,30 @@
+{
+  "adapter": "label",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      1,
+      "after_ack"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "attempt",
+      1,
+      "none"
+    ],
+    [
+      "dispatch",
+      "after_ack"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "dispatch",
+      "none"
+    ]
+  ]
+}

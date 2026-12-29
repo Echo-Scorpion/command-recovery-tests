@@ -1,0 +1,24 @@
+{
+  "adapter": "print",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      5,
+      "none"
+    ],
+    [
+      "attempt",
+      5,
+      "none"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "attempt",
+      5,
+      "none"
+    ]
+  ]
+}

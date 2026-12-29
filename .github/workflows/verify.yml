@@ -1,0 +1,58 @@
+name: Verify interrupted commands
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      allow_private_run:
+        description: "I have verified the private runner allowance and authorize this run"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    # Private repositories require a deliberate manual run after checking costs.
+    if: github.event.repository.visibility == 'public' || (github.event_name == 'workflow_dispatch' && inputs.allow_private_run)
+    name: ${{ matrix.os }} · Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install test and build tooling
+        run: python -m pip install ".[dev,test]"
+      - name: Check formatting
+        run: python -m ruff format --check app.py demo.py recovery_kit tests scripts
+      - name: Lint
+        run: python -m ruff check app.py demo.py recovery_kit tests scripts
+      - name: Check types
+        run: python -m mypy --strict recovery_kit
+      - name: Check inputs
+        run: python verify.py
+      - name: Compare fresh CLI executions with every reference answer
+        run: python verify.py --run python app.py
+      - name: Require the generated tests
+        run: python -c "import hypothesis"
+      - name: Test the library, extensions, pilot and seeded failures
+        run: python -m pytest -q
+      - name: Run the offline demonstration
+        run: python demo.py
+      - name: Reproduce the reduced failure histories
+        run: python -m tests.faults
+      - name: Build local artifacts
+        run: python -m build --no-isolation
+      - name: Check clean installs and the bounded search
+        run: python scripts/check_dist.py

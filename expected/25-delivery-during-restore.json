@@ -1,0 +1,14 @@
+{
+  "outcomes": [
+    "uncertain",
+    "invalid_record",
+    "delivered",
+    "blocked",
+    "restored",
+    "confirmed"
+  ],
+  "state": "confirmed",
+  "effects": 1,
+  "units": 5,
+  "next_action": "done"
+}

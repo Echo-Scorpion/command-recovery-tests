@@ -1,0 +1,13 @@
+{
+  "outcomes": [
+    "reply_lost",
+    "interrupted",
+    "blocked",
+    "restored",
+    "replayed"
+  ],
+  "state": "committed",
+  "effects": 1,
+  "units": 5,
+  "next_action": "done"
+}

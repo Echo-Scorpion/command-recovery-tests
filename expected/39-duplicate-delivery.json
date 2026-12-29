@@ -1,0 +1,17 @@
+{
+  "outcomes": [
+    "uncertain",
+    "offline",
+    "delivered",
+    "suppressed",
+    "restored",
+    "online",
+    "confirmed",
+    "suppressed",
+    "replayed"
+  ],
+  "state": "confirmed",
+  "effects": 1,
+  "units": 5,
+  "next_action": "done"
+}

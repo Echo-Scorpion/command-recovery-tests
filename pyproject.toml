@@ -1,0 +1,71 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "command-recovery-kit"
+version = "0.1.0"
+description = "Exercise interrupted commands against independent in-memory observations"
+requires-python = ">=3.13"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{name = "Echo-Scorpion"}]
+keywords = ["idempotency", "recovery", "simulation", "fault-injection", "testing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Software Development :: Testing",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/Echo-Scorpion/command-recovery-tests"
+Documentation = "https://github.com/Echo-Scorpion/command-recovery-tests/blob/main/docs/guide.md"
+Issues = "https://github.com/Echo-Scorpion/command-recovery-tests/issues"
+
+[project.scripts]
+recovery-kit = "recovery_kit.cli:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8.3,<10", "hypothesis>=6.135,<7"]
+dev = ["build>=1.2,<2", "hatchling>=1.27,<2", "ruff>=0.12,<1", "mypy>=1.15,<2", "coverage>=7.8,<8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["recovery_kit"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "/recovery_kit/*.py", "/recovery_kit/py.typed",
+  "/tests/**/*.py",
+  "/examples/*/input.json", "/expected/*.json",
+  "/app.py", "/demo.py", "/verify.py", "/README.md", "/SPEC.md", "/pyproject.toml",
+  "/LICENSE", "/NOTICE", "/CONTRIBUTING.md", "/SECURITY.md",
+  "/docs/guide.md", "/docs/examples.md", "/docs/verification.md", "/docs/adoption.md",
+  "/docs/releasing.md", "/scripts/*.py",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B", "UP", "RUF"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+packages = ["recovery_kit"]
+
+[tool.coverage.run]
+branch = true
+source = ["recovery_kit"]

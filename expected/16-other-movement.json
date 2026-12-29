@@ -1,0 +1,16 @@
+{
+  "outcomes": [
+    "uncertain",
+    "external",
+    "restored",
+    "observed",
+    "ignored",
+    "ignored",
+    "unknown",
+    "blocked"
+  ],
+  "state": "uncertain",
+  "effects": 0,
+  "units": 0,
+  "next_action": "reconcile"
+}

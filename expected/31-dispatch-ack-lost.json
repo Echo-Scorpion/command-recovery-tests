@@ -1,0 +1,14 @@
+{
+  "outcomes": [
+    "reply_lost",
+    "restored",
+    "replayed",
+    "reply_lost",
+    "restored",
+    "replayed"
+  ],
+  "state": "dispatched",
+  "effects": 2,
+  "units": 2,
+  "next_action": "done"
+}

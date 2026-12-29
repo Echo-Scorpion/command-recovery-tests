@@ -1,0 +1,12 @@
+{
+  "outcomes": [
+    "recorded",
+    "conflict",
+    "restored",
+    "replayed"
+  ],
+  "state": "committed",
+  "effects": 1,
+  "units": 5,
+  "next_action": "done"
+}

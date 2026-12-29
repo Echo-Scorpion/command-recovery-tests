@@ -1,0 +1,34 @@
+{
+  "adapter": "remote_receipt",
+  "intent": "IN-4",
+  "actions": [
+    [
+      "attempt",
+      5,
+      "in_flight"
+    ],
+    [
+      "fence",
+      "IN-4",
+      1,
+      5
+    ],
+    [
+      "restart"
+    ],
+    [
+      "deliver",
+      1
+    ],
+    [
+      "attempt",
+      6,
+      "none"
+    ],
+    [
+      "attempt",
+      5,
+      "none"
+    ]
+  ]
+}

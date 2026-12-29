@@ -1,0 +1,16 @@
+{
+  "adapter": "label",
+  "intent": "PACK-08",
+  "actions": [
+    ["attempt", 3, "after_buy"],
+    ["resolve", "unknown", "PACK-08", 1, 3],
+    ["attempt", 3, "none"],
+    ["resolve", "bought", "PACK-08", 1, 3],
+    ["dispatch", "after_send"],
+    ["restart"],
+    ["resolve", "unknown"],
+    ["dispatch", "none"],
+    ["resolve", "sent", "PACK-08", 1, 3],
+    ["dispatch", "none"]
+  ]
+}

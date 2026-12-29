@@ -1,0 +1,15 @@
+{
+  "outcomes": [
+    "uncertain",
+    "offline",
+    "restored",
+    "offline",
+    "blocked",
+    "online",
+    "confirmed"
+  ],
+  "state": "confirmed",
+  "effects": 1,
+  "units": 5,
+  "next_action": "done"
+}

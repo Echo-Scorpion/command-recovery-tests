@@ -1,0 +1,11 @@
+{
+  "adapter": "print",
+  "intent": "CARD-09",
+  "actions": [
+    ["attempt", 2, "after_prepare"],
+    ["resolve", "unknown"],
+    ["restart"],
+    ["resolve", "unknown", "CARD-09", 1, 2],
+    ["attempt", 2, "none"]
+  ]
+}

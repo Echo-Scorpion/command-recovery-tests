@@ -1,0 +1,14 @@
+{
+  "outcomes": [
+    "uncertain",
+    "cleared",
+    "restored",
+    "conflict",
+    "printed",
+    "replayed"
+  ],
+  "state": "confirmed",
+  "effects": 1,
+  "units": 5,
+  "next_action": "done"
+}

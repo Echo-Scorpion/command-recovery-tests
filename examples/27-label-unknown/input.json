@@ -1,0 +1,23 @@
+{
+  "adapter": "label",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      1,
+      "before_buy"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "dispatch",
+      "none"
+    ],
+    [
+      "attempt",
+      1,
+      "none"
+    ]
+  ]
+}

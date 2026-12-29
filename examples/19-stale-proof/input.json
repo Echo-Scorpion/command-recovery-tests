@@ -1,0 +1,42 @@
+{
+  "adapter": "remote_receipt",
+  "intent": "IN-4",
+  "actions": [
+    [
+      "attempt",
+      5,
+      "after_prepare"
+    ],
+    [
+      "fence",
+      "IN-4",
+      1,
+      5
+    ],
+    [
+      "attempt",
+      5,
+      "after_send"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "check",
+      "IN-4",
+      1,
+      5
+    ],
+    [
+      "attempt",
+      5,
+      "none"
+    ],
+    [
+      "check",
+      "IN-4",
+      2,
+      5
+    ]
+  ]
+}

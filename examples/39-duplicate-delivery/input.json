@@ -1,0 +1,43 @@
+{
+  "adapter": "remote_receipt",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      5,
+      "in_flight"
+    ],
+    [
+      "offline"
+    ],
+    [
+      "deliver",
+      1
+    ],
+    [
+      "deliver",
+      1
+    ],
+    [
+      "restart"
+    ],
+    [
+      "online"
+    ],
+    [
+      "fence",
+      "TX-0007",
+      1,
+      5
+    ],
+    [
+      "deliver",
+      1
+    ],
+    [
+      "attempt",
+      5,
+      "none"
+    ]
+  ]
+}

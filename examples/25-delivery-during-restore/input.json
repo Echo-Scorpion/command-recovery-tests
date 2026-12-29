@@ -1,0 +1,34 @@
+{
+  "adapter": "remote_receipt",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      5,
+      "in_flight"
+    ],
+    [
+      "restart",
+      "corrupt"
+    ],
+    [
+      "deliver",
+      1
+    ],
+    [
+      "check",
+      "TX-0007",
+      1,
+      5
+    ],
+    [
+      "restart"
+    ],
+    [
+      "check",
+      "TX-0007",
+      1,
+      5
+    ]
+  ]
+}

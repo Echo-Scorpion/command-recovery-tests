@@ -1,0 +1,11 @@
+{
+  "outcomes": [
+    "interrupted",
+    "restored",
+    "conflict"
+  ],
+  "state": "pending",
+  "effects": 0,
+  "units": 0,
+  "next_action": "retry_same"
+}

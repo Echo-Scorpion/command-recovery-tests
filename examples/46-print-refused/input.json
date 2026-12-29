@@ -1,0 +1,41 @@
+{
+  "adapter": "queued_print",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      2,
+      "in_flight"
+    ],
+    [
+      "check",
+      "TX-0007",
+      1,
+      2
+    ],
+    [
+      "fence",
+      "TX-0007",
+      1,
+      2
+    ],
+    [
+      "restart"
+    ],
+    [
+      "attempt",
+      2,
+      "none"
+    ],
+    [
+      "deliver",
+      1
+    ],
+    [
+      "check",
+      "TX-0007",
+      1,
+      2
+    ]
+  ]
+}

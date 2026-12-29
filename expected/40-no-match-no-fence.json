@@ -1,0 +1,15 @@
+{
+  "outcomes": [
+    "uncertain",
+    "ignored",
+    "ignored",
+    "ignored",
+    "unknown",
+    "delivered",
+    "blocked"
+  ],
+  "state": "uncertain",
+  "effects": 1,
+  "units": 5,
+  "next_action": "reconcile"
+}

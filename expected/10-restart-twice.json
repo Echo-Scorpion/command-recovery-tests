@@ -1,0 +1,13 @@
+{
+  "outcomes": [
+    "uncertain",
+    "restored",
+    "restored",
+    "conflict",
+    "blocked"
+  ],
+  "state": "uncertain",
+  "effects": 1,
+  "units": 5,
+  "next_action": "reconcile"
+}

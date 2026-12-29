@@ -1,0 +1,50 @@
+{
+  "adapter": "queued_print",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      2,
+      "in_flight"
+    ],
+    [
+      "fence",
+      "TX-0007",
+      1,
+      2
+    ],
+    [
+      "retry_if",
+      1,
+      2,
+      "before_connect"
+    ],
+    [
+      "retry_if",
+      1,
+      2,
+      "none"
+    ],
+    [
+      "retry_if",
+      1,
+      4,
+      "none"
+    ],
+    [
+      "restart"
+    ],
+    [
+      "retry_if",
+      2,
+      2,
+      "after_ack"
+    ],
+    [
+      "retry_if",
+      3,
+      2,
+      "none"
+    ]
+  ]
+}

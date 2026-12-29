@@ -1,0 +1,12 @@
+{
+  "outcomes": [
+    "shipped",
+    "received",
+    "replayed",
+    "conflict"
+  ],
+  "state": "received",
+  "effects": 2,
+  "units": 6,
+  "next_action": "done"
+}

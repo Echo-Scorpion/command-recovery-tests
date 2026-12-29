@@ -1,0 +1,47 @@
+{
+  "adapter": "label",
+  "intent": "TX-0007",
+  "actions": [
+    [
+      "attempt",
+      1,
+      "none"
+    ],
+    [
+      "dispatch",
+      "after_prepare"
+    ],
+    [
+      "resolve",
+      "not_sent",
+      "TX-0007",
+      1,
+      1
+    ],
+    [
+      "dispatch",
+      "before_record_ack"
+    ],
+    [
+      "resolve",
+      "not_sent",
+      "TX-0007",
+      1,
+      1
+    ],
+    [
+      "restart"
+    ],
+    [
+      "dispatch",
+      "none"
+    ],
+    [
+      "resolve",
+      "sent",
+      "TX-0007",
+      2,
+      1
+    ]
+  ]
+}
